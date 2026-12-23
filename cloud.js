@@ -1,6 +1,7 @@
 // Yousef Shop — طبقة Firebase: تسجيل الدخول، المزامنة، الاشتراكات، لوحة المالك
 (async () => {
-  const API = window.electronAPI, C = await API.getConfig();
+  const API = window.electronAPI;
+const C = API ? await API.getConfig() : await (await fetch('./app.config.json')).json();
   const er = $('aErr');
   let mode = 'in';
   const setMode = m => {
